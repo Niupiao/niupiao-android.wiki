@@ -26,3 +26,29 @@ git pull
 
 ## Pull and rebase
 Often times, other developers will pull their branches into **staging**.
+This can seem problematic, but rebasing is a life-saver!
+
+### Scenario
+Bob is working on his feature branch.
+Alice pulls her feature branch into `staging`.
+Bob's feature is now several commits behind `staging`.
+```
+                     A---B---C topic
+                    /
+               D---E---F---G staging
+```
+
+### Solution
+What does Bob do?
+```
+git checkout staging
+git pull
+git checkout bob-feature
+git rebase staging
+```
+And voila...
+```
+                             A'--B'--C' topic
+                            /
+               D---E---F---G staging
+```
