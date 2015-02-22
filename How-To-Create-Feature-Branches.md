@@ -33,7 +33,7 @@ Bob is working on his feature branch.
 Alice pulls her feature branch into `staging`.
 Bob's feature is now several commits behind `staging`.
 ```
-                     A---B---C topic
+                     A---B---C bob-feature
                     /
                D---E---F---G staging
 ```
@@ -48,7 +48,7 @@ git rebase staging
 ```
 And voila...
 ```
-                             A'--B'--C' topic
+                             A'--B'--C' bob-feature
                             /
                D---E---F---G staging
 ```
