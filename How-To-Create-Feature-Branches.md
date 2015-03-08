@@ -71,7 +71,16 @@ git pull origin staging
 # Make the new branch
 git checkout -b bob-feature2
 
-# Cherry-pick the commits
+# Cherry-pick the commits from the old feature branch
+# If you can't remember what commit hashes are, then you have to:
+# git checkout bob-feature
+# git log --abbrev-commit --pretty=oneline
+# git checkout bob-feature2
+
+# It's cherry-picking time!
+# A is the hash of the first commit you want to pick
+# C is the hash of the last commit you want to pick
+# Do not omit the up-caret!
 git cherry-pick A^..C
 
 # Optional: run interactive rebase, to squash the commits
