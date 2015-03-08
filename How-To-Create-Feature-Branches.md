@@ -24,31 +24,73 @@ and then pull it
 git pull
 ```
 
-## Pull and rebase
-Often times, other developers will pull their branches into **staging**.
-This can seem problematic, but rebasing is a life-saver!
+## Merge before you submit a pull request
+Often times, you will be working on your feature and by the time you submit a pull request, **staging** will have changed (since other developers may have pulled their branches into **staging**).
 
-### Scenario
+Here's the situation:
 Bob is working on his feature branch.
 Alice pulls her feature branch into `staging`.
 Bob's feature is now several commits behind `staging`.
+It looks like this:
 ```
                      A---B---C bob-feature
                     /
                D---E---F---G staging
 ```
 
-### Solution
-What does Bob do?
+There are two solutions to this problem.
+
+### Option 1: Merge
 ```
 git checkout staging
-git pull
-git checkout bob-feature
-git rebase staging
+git pull origin staging
+git merge bob-feature
 ```
-And voila...
+This is sub-optimal because it circumvents the need for a pull request (since the git-merge will directly modify **staging**).
+
+### Option 2: Rebase, Squash, Cherry-Pick, and Force Push
+Say Bob finds himself in the following situation:
 ```
-                             A'--B'--C' bob-feature
+                     A---B---C bob-feature
+                    /
+               D---E---F---G staging
+```
+
+He can make a new branch **bob-feature2** which has exactly the same commits as **bob-feature**, that looks like
+```
+                             A---B---C bob-feature2
+                            /
+               D---E---F---G staging
+```
+by running the following commands
+```bash
+# Get the latest changes
+git checkout staging
+git pull origin staging
+
+# Make the new branch
+git checkout -b bob-feature2
+
+# Cherry-pick the commits
+git cherry-pick A^..C
+
+# Optional: run interactive rebase, to squash the commits
+# Will run on last 3 commits
+git rebase -i HEAD~3
+
+# Push the new feature branch to origin
+git push -u origin bob-feature2
+
+# Delete old feature branch from remote
+git push origin :bob-feature
+
+# Delete old feature branch from your local repo
+git branch -D bob-feature
+```
+
+If you performed the optional rebase (and squash commits A, B, and C into just A'), then the repo will look like
+```
+                             A' bob-feature2
                             /
                D---E---F---G staging
 ```
