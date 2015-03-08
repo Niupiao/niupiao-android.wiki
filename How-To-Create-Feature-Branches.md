@@ -4,27 +4,19 @@ Feature branches will be off of the **staging** branch.
 You will frequently want to sync your feature branch with **staging**.  
 
 ## Pull before you branch off
-This requires you to work off of the latest branch of **staging**.  
-
 If you're checking out the **staging** branch for the first time:
 ```bash
 git checkout -t origin/staging
 ```
 
-Otherwise, just check it out (i.e., switch to it):
+Otherwise, just check it out (i.e., switch to it) and pull the latest commits:
 ```bash
 git checkout staging
-```
-
-and then pull it
-```bash
-# shorthand for:
-# git pull origin staging
-# provided that staging is an upstream branch
 git pull
+# git pull    is shorthand for: git pull origin staging
 ```
 
-## Merge before you submit a pull request
+## Can we merge your pull requests?
 Often times, you will be working on your feature and by the time you submit a pull request, **staging** will have changed (since other developers may have pulled their branches into **staging**).
 
 Here's the situation:
@@ -48,7 +40,7 @@ git merge bob-feature
 ```
 This is sub-optimal because it circumvents the need for a pull request (since the git-merge will directly modify **staging**).
 
-### Option 2: Rebase, Squash, Cherry-Pick, and Force Push
+### Option 2: Rebase, Squash, and Cherry-Pick
 Say Bob finds himself in the following situation:
 ```
                      A---B---C bob-feature
